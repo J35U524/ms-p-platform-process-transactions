@@ -44,4 +44,11 @@ const (
 	INT_TEN                         = 10
 	INT_TWENTY                      = 20
 	SWAGGER                         = "/swagger/"
+	WATCHING_DIRECTORY              = "watching directory:"
+	NEW_FILE_DETECTED               = "New file detected:"
+	WATCHER_ERROR                   = "watcher error: %w"
+	ADD_DIRECTORY_ERROR             = "add directory error: %w"
+	WATCHER_CREATE_ERROR            = "failed to create watcher: %w"
+	WATCHER_FAILED                  = "error: %v"
+	INT_FIVE_HUNDRED                = 500
 )
