@@ -1,0 +1,92 @@
+basePath: /api
+definitions:
+  model.ErrorResponse:
+    properties:
+      code:
+        type: integer
+      details:
+        type: string
+      errorType:
+        type: string
+      location:
+        type: string
+    type: object
+  model.TransactionsResponse:
+    properties:
+      batchId:
+        type: string
+      message:
+        type: string
+    type: object
+info:
+  contact:
+    email: jehecruz@esimez.mx
+    name: Jesús Cruz
+  description: API that processes a debit/credit transactions file and sends summary
+    information via email.
+  title: Transactions Processing API
+  version: 1.0.0
+paths:
+  /private/v1/transactions/upload:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Upload a CSV transaction file, process the file asynchronously,
+        and send a summary report.
+      parameters:
+      - description: Device or server date
+        in: header
+        name: Date
+        type: string
+      - description: Media type that are accepted in the request
+        in: header
+        name: Accept
+        type: string
+      - description: Authorization token
+        in: header
+        name: Authorization
+        type: string
+      - description: content-type
+        in: header
+        name: Content-Type
+        type: string
+      - description: Application host
+        in: header
+        name: Host
+        type: string
+      - description: Application language
+        in: header
+        name: Content-Language
+        type: string
+      - description: UUID generated for each session
+        in: header
+        name: UUID
+        type: string
+      - description: Transactions CSV file
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "202":
+          description: Accepted
+          schema:
+            $ref: '#/definitions/model.TransactionsResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Upload transactions file
+      tags:
+      - ms-p-platform-process-transactions
+swagger: "2.0"

@@ -17,6 +17,25 @@ import (
 	"strconv"
 )
 
+// ProcessTransactionsHandler godoc
+// @Summary Upload transactions file
+// @Description Upload a CSV transaction file, process the file asynchronously, and send a summary report.
+// @Accept  multipart/form-data
+// @Produce json
+// @Param Date header string false "Device or server date"
+// @Param Accept header string false "Media type that are accepted in the request"
+// @Param Authorization header string false "Authorization token"
+// @Param Content-Type header string false "content-type"
+// @Param Host header string false "Application host"
+// @Param Content-Language header string false "Application language"
+// @Param UUID header string false "UUID generated for each session"
+// @Param file formData file true "Transactions CSV file"
+// @Success 202 {object} model.TransactionsResponse
+// @Failure 400 {object} model.ErrorResponse
+// @Failure 403 {object} model.ErrorResponse
+// @Failure 500 {object} model.ErrorResponse
+// @Router /private/v1/transactions/upload [post]
+// @Tags ms-p-platform-process-transactions
 // ProcessTransactionsHandler http handler.
 func ProcessTransactionsHandler(fileInterface service.TransactionsFileSaver) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {

@@ -1,0 +1,137 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "API that processes a debit/credit transactions file and sends summary information via email.",
+        "title": "Transactions Processing API",
+        "contact": {
+            "name": "Jesús Cruz",
+            "email": "jehecruz@esimez.mx"
+        },
+        "version": "1.0.0"
+    },
+    "basePath": "/api",
+    "paths": {
+        "/private/v1/transactions/upload": {
+            "post": {
+                "description": "Upload a CSV transaction file, process the file asynchronously, and send a summary report.",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ms-p-platform-process-transactions"
+                ],
+                "summary": "Upload transactions file",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Device or server date",
+                        "name": "Date",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Media type that are accepted in the request",
+                        "name": "Accept",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Authorization token",
+                        "name": "Authorization",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "content-type",
+                        "name": "Content-Type",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Application host",
+                        "name": "Host",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Application language",
+                        "name": "Content-Language",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "UUID generated for each session",
+                        "name": "UUID",
+                        "in": "header"
+                    },
+                    {
+                        "type": "file",
+                        "description": "Transactions CSV file",
+                        "name": "file",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Accepted",
+                        "schema": {
+                            "$ref": "#/definitions/model.TransactionsResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "model.ErrorResponse": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer"
+                },
+                "details": {
+                    "type": "string"
+                },
+                "errorType": {
+                    "type": "string"
+                },
+                "location": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.TransactionsResponse": {
+            "type": "object",
+            "properties": {
+                "batchId": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}
