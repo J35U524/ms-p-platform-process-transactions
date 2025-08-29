@@ -40,6 +40,7 @@ const (
 	MULTIPART_ERROR                 = "failed to parse multipart form: "
 	INT_ONE                         = 1
 	INT_ZERO                        = 0
+	INT_SIX                         = 7
 	INT_SEVEN                       = 7
 	INT_TEN                         = 10
 	INT_TWENTY                      = 20
@@ -67,4 +68,56 @@ const (
 	CONTENT_ID         = "Content-ID"
 	STORI_LOGO         = "<stori-logo>"
 	SUCCESS_EMAIL_SEND = "email sent successfully"
+
+	DRIVER_NAME        = "mysql"
+	DB_USERNAME        = "DB_USERNAME"
+	DB_PASSWORD        = "DB_PASSWORD"
+	DB_HOST            = "DB_HOST"
+	DB_PORT            = "DB_PORT"
+	DB_NAME            = "DB_NAME"
+	HANDLER_ERROR      = "error opening connection: "
+	CONNECTION_ERROR   = "could not establish connection with db: "
+	CONNECTION_SUCCESS = "successful connection "
+
+	TRANSACTION_BEGIN_ERROR = "error starting transaction: %w"
+	ERROR_PREPARE_STATEMENT = "error preparing statement: %w"
+	ERROR_INSERT_STATEMENT  = "insert error: %w"
+	ROLLBACK_ERROR          = "rollback error: %w"
+	INSERT_STATEMENT        = `
+		INSERT INTO transactions 
+		(id, account, transaction_date, transaction_time, transaction_type, reference, amount, batchId) 
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+	`
+	ERROR_END_COMMIT         = "error committing transaction: %w"
+	OPEN_FILE_ERROR          = "could not open file %s: %w"
+	READ_FILE_ERROR          = "could not read file %s: %w"
+	EMAIL_TEXT               = "email"
+	START_PROCESS            = "Starting file processing "
+	ERROR_MSG                = "error - %v\n"
+	TOTAL_READ_REGISTER      = "records readed: %d\n"
+	ACCOUNT_SUMMARY          = "Account  summary: %+v\n"
+	REGISTER_TO_INSERT       = "records to insert"
+	TOTAL_INSERT             = "total records to insert: %d\n"
+	TEMPLATE_NAME            = "templates/template.html"
+	ACCOUNT_SUMMARY_SUBJECT  = "Stori"
+	TOTAL_REGISTER_INSERTED  = "Total records inserted: %d\n"
+	CREDIT_CONSTANT          = "credit"
+	DEBIT_CONSTANT           = "debit"
+	DATE_FORMAT              = "2006-01-02"
+	MONTH_FORMAT             = "January"
+	PARSING_DATE_ERROR       = "Error parsing date: %v"
+	ACCOUNT_TRANSACTIONS_FMT = "Id: %s, Account: %s, TransactionDate: %s, TransactionTime: %s,  Reference: %s, Amount:  %s, BatchId: %s\n"
+
+	JANUARY   = "January"
+	FEBRUARY  = "February"
+	MARCH     = "March"
+	APRIL     = "April"
+	MAY       = "May"
+	JUNE      = "June"
+	JULY      = "July"
+	AUGUST    = "August"
+	SEPTEMBER = "September"
+	OCTOBER   = "October"
+	NOVEMBER  = "November"
+	DECEMBER  = "December"
 )

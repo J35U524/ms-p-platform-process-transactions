@@ -1,6 +1,6 @@
-// Interface para repostory.
+// Interface for repository.
 //
-// Autor: Jesús Cruz
+// Author: Jesús Cruz
 
 package service
 
@@ -8,8 +8,7 @@ import (
 	"ms-p-platform-process-transactions/internal/entity"
 )
 
-// TransactionRepository para el acceso a datos.
-type TransactionRepositoryInterface interface {
-	GetTransactionsIdByAccount(account string) ([]int64, error)
+// TransactionRepository for data access.
+type TransactionRepository interface {
 	SaveAll(transactions []entity.Transaction) (int64, error)
 }
