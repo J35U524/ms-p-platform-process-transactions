@@ -51,4 +51,20 @@ const (
 	WATCHER_CREATE_ERROR            = "failed to create watcher: %w"
 	WATCHER_FAILED                  = "error: %v"
 	INT_FIVE_HUNDRED                = 500
+
+	EMAIL_USERNAME     = "EMAIL_USERNAME"
+	EMAIL_PASSWORD     = "EMAIL_PASSWORD"
+	SMTP_HOST          = "SMTP_HOST"
+	SMTP_PORT          = "SMTP_PORT"
+	START_SEND_EMAIL   = "Starting email sending"
+	FROM               = "From"
+	TO                 = "To"
+	SUBJECT            = "Subject"
+	SEND_MAIL_TO       = "Sending email to:"
+	SEND_MAIL_ERROR    = "error sending email: %w"
+	TEXT_HTML          = "text/html"
+	STORI_LOGO_PATH    = "static/img/stori-logo.png"
+	CONTENT_ID         = "Content-ID"
+	STORI_LOGO         = "<stori-logo>"
+	SUCCESS_EMAIL_SEND = "email sent successfully"
 )

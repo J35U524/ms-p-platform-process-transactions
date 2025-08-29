@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+
+<html>
+<meta charset="UTF-8">
+<title>Accounts Summary</title>
+
+<body>
+
+    <table  style="width: 55%; border-collapse: collapse;">
+        <tr>
+            <td>
+                <h2 style="font-family: Arial, sans-serif; color: #333;">Account Summary Report</h2>
+            </td>
+            <td style="padding: 0px;text-align: left; " > <img src="cid:stori-logo" alt="Logo"
+                    style="width: 120px; height: auto;"></td>
+        </tr>
+    </table>
+
+
+    <table
+        style="width: 80%; border-collapse: collapse;  margin: 20px 0; font-family: Arial, sans-serif; font-size: 14px;">
+
+        <tr>
+            <td style="padding: 12px 0 12px 0px; text-align: left; font-family: Arial;">
+                <span style="font-weight:  bold;">Account:</span> {{printf .Account}}
+            <td>
+        </tr>
+        <tr>
+            <td style="padding: 12px 0 12px 0px ; text-align: left;">
+                <span style="font-weight:  bold;">Total balance is: </span> $ {{printf "%.2f" .Balance}} USD
+            </td>
+            <td></td>
+        </tr>
+
+        <tr>
+
+            <td style="padding: 12px 0 12px 0px; text-align: left; ">
+                <span style="font-weight:  bold;">Average debit amount: </span> $ {{printf "%.2f" .AverageDebitAmount}} USD
+            </td>
+            <td style="padding: 12px 0 12px 0px; text-align: left; ">
+                <span style="font-weight:  bold;">Average credit amount: </span> $ {{printf "%.2f" .AverageCreditAmount}} USD
+            </td>
+        </tr>
+    </table>
+
+    <h4 style="font-family: Arial, sans-serif;">Monthly transaction summary:</h4>
+    <table style="width: 80%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 14px;">
+
+        <tbody>
+            {{range .TransactionsByMonth}}
+            <tr>
+                <td style="padding: 8px 8px 8px 0; border-bottom: 1px solid #eee; text-align: justify;">Number of transactions in {{.Month}}: {{.Count}}
+            </tr>
+            {{end}}
+        </tbody>
+
+    </table>
+
+
+</body>
+
+</html>
