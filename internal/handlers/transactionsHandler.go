@@ -5,16 +5,14 @@
 package handlers
 
 import (
-	"bytes"
-	"encoding/csv"
 	"encoding/json"
-	"errors"
 	"io"
+	"log"
 	"ms-p-platform-process-transactions/internal/constants"
 	"ms-p-platform-process-transactions/internal/model"
 	"ms-p-platform-process-transactions/internal/service"
+	"ms-p-platform-process-transactions/internal/util"
 	"net/http"
-	"strconv"
 )
 
 // ProcessTransactionsHandler godoc
@@ -67,6 +65,7 @@ func ProcessTransactionsHandler(fileInterface service.TransactionsFileSaver) htt
 
 		file, _, err := r.FormFile(constants.FILE)
 		if err != nil {
+			log.Printf(constants.ERROR_MSG, err)
 			respondError(http.StatusBadRequest, constants.FILE_READ_ERROR+err.Error())
 			return
 		}
@@ -74,11 +73,13 @@ func ProcessTransactionsHandler(fileInterface service.TransactionsFileSaver) htt
 
 		data, err := io.ReadAll(file)
 		if err != nil {
+			log.Printf(constants.ERROR_MSG, err)
 			respondError(http.StatusBadRequest, err.Error())
 			return
 		}
 
-		if err := validateCSV(data, constants.INT_SEVEN); err != nil {
+		if err := util.ValidateCSV(data, constants.INT_SEVEN); err != nil {
+			log.Printf(constants.ERROR_MSG, err)
 			respondError(http.StatusBadRequest, err.Error())
 			return
 		}
@@ -89,6 +90,7 @@ func ProcessTransactionsHandler(fileInterface service.TransactionsFileSaver) htt
 
 		response, err := fileInterface.SaveTransactionFileToDirectory(transactionsRequest)
 		if err != nil {
+			log.Printf(constants.ERROR_MSG, err)
 			respondError(http.StatusForbidden, err.Error())
 			return
 		}
@@ -100,33 +102,4 @@ func ProcessTransactionsHandler(fileInterface service.TransactionsFileSaver) htt
 		}
 
 	}
-}
-
-// validateCSV CSV Validator.
-func validateCSV(data []byte, expectedCols int) error {
-	reader := csv.NewReader(bytes.NewReader(data))
-	rowNum := constants.INT_ZERO
-
-	for {
-		record, err := reader.Read()
-		if err == io.EOF {
-			break
-		}
-		if err != nil {
-			return errors.New(constants.INVALID_CSV + err.Error())
-		}
-
-		if expectedCols > constants.INT_ZERO && len(record) != expectedCols {
-			return errors.New(
-				constants.ROW + strconv.Itoa(rowNum+constants.INT_ONE) + constants.INVALID_COLUMNS,
-			)
-		}
-		rowNum++
-	}
-
-	if rowNum == 0 {
-		return errors.New(constants.CSV_EMPTY)
-	}
-
-	return nil
 }

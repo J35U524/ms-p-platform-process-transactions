@@ -29,7 +29,7 @@ const (
 	SERVER_STARTED_ERROR            = "Error starting server: "
 	EMPTY                           = ""
 	FILE_SAVED                      = "File saved successfully: %s\n"
-	INVALID_CSV                     = "invalid CSV format: "
+	INVALID_CSV_FORMAT              = "invalid CSV format: "
 	CSV_EMPTY                       = "CSV file is empty"
 	ROW                             = "row "
 	INVALID_COLUMNS                 = " has invalid number of columns"
@@ -40,7 +40,7 @@ const (
 	MULTIPART_ERROR                 = "failed to parse multipart form: "
 	INT_ONE                         = 1
 	INT_ZERO                        = 0
-	INT_SIX                         = 7
+	INT_SIX                         = 6
 	INT_SEVEN                       = 7
 	INT_TEN                         = 10
 	INT_TWENTY                      = 20
@@ -93,7 +93,7 @@ const (
 	READ_FILE_ERROR          = "could not read file %s: %w"
 	EMAIL_TEXT               = "email"
 	START_PROCESS            = "Starting file processing "
-	ERROR_MSG                = "error - %v\n"
+	ERROR_MSG                = "error - %v"
 	TOTAL_READ_REGISTER      = "records readed: %d\n"
 	ACCOUNT_SUMMARY          = "Account  summary: %+v\n"
 	REGISTER_TO_INSERT       = "records to insert"
@@ -120,4 +120,9 @@ const (
 	OCTOBER   = "October"
 	NOVEMBER  = "November"
 	DECEMBER  = "December"
+
+	READ_OS_FILE_ERROR    = "Error reading file for validation: %v"
+	RENDER_TEMPLATE_ERROR = "Error render template: %v"
+	EMAIL_ERROR           = "invalid email address: %w"
+	SKIP_MAIL             = "skipping email send"
 )

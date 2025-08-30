@@ -6,6 +6,10 @@ package main
 
 import (
 	"log"
+	"ms-p-platform-process-transactions/internal/config"
+	"ms-p-platform-process-transactions/internal/db"
+	"ms-p-platform-process-transactions/internal/repository"
+	"ms-p-platform-process-transactions/internal/watcher"
 	"net/http"
 	"os"
 
@@ -27,8 +31,23 @@ import (
 // @BasePath /api
 func main() {
 
+	connection := db.InitConnection()
+	smtpConfig := config.GetSMTPConfig()
+	emailService := business.NewTransactionEmailService(smtpConfig)
+	repo := repository.NewTransactionRepository(connection)
+
 	filePath := os.Getenv(constants.PATH)
 	txService := business.NewLocalTransactionsFileSaver(filePath)
+	txProcessor := business.NewLocalTransactionsFileProcessor(repo, emailService)
+
+	fileWatcher := watcher.NewLocalTransactionsFileWatcher(txProcessor, filePath)
+
+	go func() {
+		err := fileWatcher.StartTransactionsFileWatcher()
+		if err != nil {
+			log.Fatalf(constants.WATCHER_FAILED, err)
+		}
+	}()
 
 	http.HandleFunc(constants.API_URI_CONTEXT_PROCESS_MAPPING, handlers.ProcessTransactionsHandler(txService))
 	http.Handle(constants.SWAGGER, httpSwagger.WrapHandler)

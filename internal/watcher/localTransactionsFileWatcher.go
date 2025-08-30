@@ -62,7 +62,7 @@ func (l *LocalTransactionsFileWatcher) StartTransactionsFileWatcher() error {
 				go func() {
 					err := l.processor.ProcessTransactionsFile(event.Name)
 					if err != nil {
-						log.Println(err)
+						log.Printf(constants.ERROR_MSG, err)
 					}
 				}()
 			}
