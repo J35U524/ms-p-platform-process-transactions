@@ -1,0 +1,38 @@
+version: "3.4"
+services:
+  process-transactions:
+    build:
+      context: .
+      dockerfile: Docker/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - ./Docker/.env
+    ports:
+      - 80:8080
+    depends_on:
+      mysql:
+        condition: "service_healthy"
+    networks:
+      - stori-network
+    volumes:
+      - ./Docker/files:/mnt/files
+  mysql:
+    image: mysql:5.7
+    restart: unless-stopped
+    env_file:
+      - ./Docker/.env
+    ports:
+      - 3306:3306
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - ./Docker/mysql_data/db:/var/lib/mysql/
+      - ./Docker/mysql_scripts/:/docker-entrypoint-initdb.d/
+    networks:
+      - stori-network
+
+networks:
+  stori-network:

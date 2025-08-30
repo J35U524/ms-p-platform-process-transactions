@@ -1,0 +1,7 @@
+./mysql_data/
+*.sock
+*.pid
+*.log
+*.tmp
+
+./files
