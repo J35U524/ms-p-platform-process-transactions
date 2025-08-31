@@ -1,0 +1,77 @@
+{
+	"info": {
+		"_postman_id": "df42b248-887d-4245-acb0-1a16ee061cc0",
+		"name": "ms-p-platform-process-transactions",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "13012162"
+	},
+	"item": [
+		{
+			"name": "Local",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": []
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost/api/private/v1/transactions/upload",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"api",
+						"private",
+						"v1",
+						"transactions",
+						"upload"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AWS",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": []
+						}
+					]
+				},
+				"url": {
+					"raw": "http://54.221.136.90/api/private/v1/transactions/upload",
+					"protocol": "http",
+					"host": [
+						"54",
+						"221",
+						"136",
+						"90"
+					],
+					"path": [
+						"api",
+						"private",
+						"v1",
+						"transactions",
+						"upload"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
